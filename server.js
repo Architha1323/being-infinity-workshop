@@ -63,7 +63,7 @@ app.get("/api/users/:id", function(req, res){
 });
 
 
-
+//edit a user by id
 app.patch("/api/users/:id", function(req, res){
   const id = Number(req.params.id);
   const index = findIndex(id);
@@ -85,6 +85,23 @@ app.patch("/api/users/:id", function(req, res){
   return res.status(200).json({
     "message": "User updated successfully",
   })
+});
+
+//delete a user by id
+app.delete("/api/users/:id", function(req, res){
+  const id = Number(req.params.id);
+  const index = findIndex(id);
+
+  if (index === -1) {
+    return res.status(404).json({
+      message: "User not found"
+    });
+  }
+
+  users.splice(index, 1);
+  return res.status(200).json({
+    "message": "User deleted successfully"
+  });
 });
 
 console.log("hello")
