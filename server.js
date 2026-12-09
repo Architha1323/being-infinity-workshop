@@ -38,6 +38,29 @@ app.post("/api/users", function(req, res){
     newUser
   });
 })
+
+function findIndex(id){
+  for (var i=0; i<users.length; i++){
+    if (users[i].id == id){
+      return i;
+    }
+  }
+  return -1;
+}
+
+//get a user by id
+app.get("/api/users/:id", function(req, res){
+  const id = Number(req.params.id);
+  const index = findIndex(id);
+
+  if (index === -1) {
+    return res.status(404).json({
+      message: "User not found"
+    });
+  }
+
+  return res.status(200).json(users[index]);
+});
 console.log("hello")
 console.log("hello again")
 app.listen(port,function(){
